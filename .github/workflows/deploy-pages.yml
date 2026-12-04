@@ -1,3 +1,5 @@
+# Deployment workflow for Xubo's personal homepage
+
 name: Deploy to GitHub Pages
 
 on:
