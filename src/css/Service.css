@@ -1,0 +1,125 @@
+
+/* ========================================
+   Academic Service
+   ======================================== */
+
+
+/* 1. Overall section */
+
+.service-section {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.service-section .card-title {
+    margin-bottom: 0.8rem;
+}
+
+
+/* 2. Service categories */
+
+.service-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.service-group {
+    min-width: 0;
+}
+
+
+/* 3. Category headings */
+
+.service-group-title {
+    margin: 0 0 0.45rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--theme-text-color, #575c9c);
+}
+
+
+/* 4. Compact table container */
+
+.service-list {
+    list-style: none;
+    margin: 0;
+    padding: 5px 12px;
+
+    border: 1px solid #e7e7ed;
+    border-radius: 8px;
+    background: #fcfcfc;
+}
+
+
+/* 5. Individual year rows */
+
+.service-row {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+
+    align-items: start;
+    column-gap: 12px;
+
+    padding: 6px 0;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    border-bottom: 1px dashed #c5c5cf;
+}
+
+.service-row:last-child {
+    border-bottom: none;
+}
+
+
+/* 6. Year column */
+
+.service-year {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--theme-text-color, #575c9c);
+}
+
+
+/* 7. Journals and conferences */
+
+.service-content {
+    color: #333333;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 8. Mobile responsive layout */
+
+@media (max-width: 600px) {
+
+    .service-section {
+        margin-top: 1.5rem;
+    }
+
+    .service-groups {
+        gap: 0.8rem;
+    }
+
+    .service-group-title {
+        font-size: 0.95rem;
+    }
+
+    .service-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 8px;
+
+        font-size: 0.8rem;
+        padding: 5px 0;
+    }
+
+    .service-list {
+        padding: 4px 10px;
+    }
+}

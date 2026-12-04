@@ -1,62 +1,44 @@
 [
   {
-    "date": "2026.08",
+    "date": "2026.9",
     "segments": [
-      {
-        "text": "Joined "
-      },
-      {
-        "text": "ByteDance",
-        "strong": true
-      },
-      {
-        "text": ", focusing on MLLMs and Agents."
-      }
+      {"text": "Won the "},
+      {"text": "National Scholarship", "strong": true},
+      {"text": " for the first time."}
     ]
   },
   {
-    "date": "2026.07",
+    "date": "2026.5",
     "segments": [
-      {
-        "text": "Our paper "
-      },
-      {
-        "text": "DPC-VQA",
-        "href": "https://arxiv.org/pdf/2604.12813"
-      },
-      {
-        "text": " was accepted by ACM MM'26."
-      }
+      {"text": "Our three conference papers "},
+      {"text": "SMART", "href": "https://ieeexplore.ieee.org/abstract/document/11586806"},
+      {"text": ", "},
+      {"text": "CE-CoLSM", "href": "https://ieeexplore.ieee.org/abstract/document/11587333"},
+      {"text": ", "},
+      {"text": "MoE-SAC", "href": "https://ieeexplore.ieee.org/abstract/document/11588123"},
+      {"text": " were accepted by IEEE ICC'26."}
     ]
   },
   {
-    "date": "2026.01",
+    "date": "2025.12",
     "segments": [
-      {
-        "text": "Released the preprint "
-      },
-      {
-        "text": "LEAF",
-        "href": "https://arxiv.org/pdf/2601.20689"
-      },
-      {
-        "text": ", a label-efficient image quality assessment framework."
-      }
+      {"text": "Our three conference papers on agentic AI networking, named "},
+      {"text": "MAN", "href": "https://ieeexplore.ieee.org/abstract/document/11432803"},
+      {"text": ", "},
+      {"text": "SANNet", "href": "https://ieeexplore.ieee.org/abstract/document/11432606"},
+      {"text": ", "},
+      {"text": "TrustAgentNet", "href": "https://ieeexplore.ieee.org/abstract/document/11432162"},
+      {"text": " were accepted by IEEE GLOBECOM'26."}
     ]
   },
   {
-    "date": "2025.07",
+    "date": "2024.6",
     "segments": [
-      {
-        "text": "Our team placed "
-      },
-      {
-        "text": "Top 2",
-        "strong": true
-      },
-      {
-        "text": " in the VQualA 2025 Challenge; the report appeared at the ICCV workshop."
-      }
+      {"text": "Attended "},
+      {"text": "VTC2024Spring", "strong": true},
+      {"text": " in Singapore as "},
+      {"text": "session chairs", "strong": true},
+      {"text": " in the Energy Management and Learning Techniques sessions."}
     ]
   }
 ]

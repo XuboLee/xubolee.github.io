@@ -13,6 +13,8 @@ export const configTypes = {
   "projects.json": "projects", "education.json": "education", "awards.json": "awards",
   "publication-previews.json": "previews", "theme.jsonc": "theme",
   "paper-recommendations.json": "recommendations",
+  "service.json": "service",
+  "gallery.json": "gallery",
 };
 const schema = JSON.parse(fs.readFileSync(path.join(root, "config/schemas/site.schema.json"), "utf8"));
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -39,7 +41,7 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
     if (!value || typeof value !== "object") return;
     for (const [key, item] of Object.entries(value)) {
       const at = `${location}/${key}`;
-      if (["asset", "image", "video", "logo", "profileImage", "brandLogo", "figure"].includes(key) && typeof item === "string") {
+      if (["asset", "image", "video", "pdf", "logo", "profileImage", "brandLogo", "figure", "cover"].includes(key) && typeof item === "string" && !(key === "video" && /^https?:\/\//i.test(item))) {
         if (item.split("/").includes("..") || !assetExists(item)) errors.push(`${at}: asset not found: ${item}`);
       } else checkAssets(item, at);
     }
@@ -76,5 +78,20 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
       }
     }
   }
+  const albumIds = new Set();
+
+  for (const [index, album] of
+    configs["gallery.json"].albums.entries()) {
+
+    if (albumIds.has(album.id)) {
+      errors.push(
+        `config/gallery.json/albums/${index}/id: ` +
+        `duplicate album ID "${album.id}"`
+      );
+    }
+
+    albumIds.add(album.id);
+  }
+
   return errors;
 }

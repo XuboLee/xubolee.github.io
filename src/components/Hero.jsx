@@ -5,7 +5,7 @@ import { FaGoogleScholar } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
 import { TbBrandOpenai } from "react-icons/tb";
-import { Camera, Sparkles } from "lucide-react";
+import { Camera, Sparkles, GraduationCap, Waves } from "lucide-react";
 import { hero } from "../siteConfig";
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
@@ -14,6 +14,8 @@ const descriptionIcons = {
   openai: TbBrandOpenai,
   sparkles: Sparkles,
   camera: Camera,
+  "graduation-cap": GraduationCap,
+  waves: Waves,
 };
 
 const socialIcons = {

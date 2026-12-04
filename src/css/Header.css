@@ -339,3 +339,18 @@
     object-fit: contain;
     flex: 0 0 auto;
 }
+
+/* Homepage brand text */
+.brand-text {
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--theme-text-color);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.brand-button:hover .brand-text {
+    opacity: 0.75;
+}

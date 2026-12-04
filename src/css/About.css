@@ -96,3 +96,14 @@
 .intro-text a:hover {
     color: var(--theme-color-pale);
 }
+
+.intro-text .about-link {
+    color: var(--theme-color);
+    font-style: normal;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.intro-text .about-link:hover {
+    opacity: 0.75;
+}

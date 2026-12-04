@@ -10,6 +10,8 @@ import awardsData from "../config/awards.json";
 import themeSource from "../config/theme.jsonc?raw";
 import previewItems from "../config/publication-previews.json";
 import { parseConfig } from "./utils/parseConfig";
+import serviceData from "../config/service.json";
+import galleryData from "../config/gallery.json";
 
 const theme = parseConfig(themeSource, "config/theme.jsonc", true);
 
@@ -52,6 +54,19 @@ export const about = aboutData;
 
 export const education = educationData;
 export const awards = awardsData;
+export const service = serviceData;
+
+export const serviceEnabled =
+  service.enabled === true &&
+  service.groups.some(
+    (group) =>
+      group.items.some(
+        (item) => item.venues.some(
+          (venue) => venue.trim().length > 0
+        )
+      )
+  );
+
 export function isSectionVisible(section) {
   return section.enabled === true && Array.isArray(section.items) && section.items.length > 0;
 }
@@ -59,6 +74,7 @@ export function isSectionVisible(section) {
 export const publications = publicationItems.map((publication) => ({
   ...publication,
   image: resolveAsset(publication.image),
+  pdf: resolveAsset(publication.pdf),
 }));
 
 export const experiences = experienceItems.map((experience) => ({
@@ -66,7 +82,11 @@ export const experiences = experienceItems.map((experience) => ({
   logo: resolveAsset(experience.logo),
 }));
 
-export const projects = projectItems.map((project) => ({
+export const projectsEnabled =
+  projectItems.enabled === true &&
+  projectItems.items.length > 0;
+
+export const projects = projectItems.items.map((project) => ({
   ...project,
   image: resolveAsset(project.image),
   video: resolveAsset(project.video),
@@ -77,3 +97,25 @@ export function applyTheme() {
     if (value) document.documentElement.style.setProperty(name, value);
   });
 }
+
+export const gallery = {
+  ...galleryData,
+
+  albums: galleryData.albums
+    .filter((album) => album.photos.length > 0)
+    .map((album) => ({
+      ...album,
+
+      cover: resolveAsset(album.cover),
+
+      photos: album.photos.map((photo) => ({
+        ...photo,
+        image: resolveAsset(photo.image),
+      })),
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date)),
+};
+
+export const galleryEnabled =
+  gallery.enabled === true &&
+  gallery.albums.length > 0;

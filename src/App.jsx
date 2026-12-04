@@ -9,6 +9,8 @@ import "./css/Typography.css";
 import News from "./components/News.jsx";
 import Projects from "./components/Projects.jsx";
 import AcademicBackground from "./components/AcademicBackground.jsx";
+import Service from "./components/Service.jsx";
+import Gallery from "./components/Gallery.jsx";
 
 function App() {
     return (
@@ -22,8 +24,10 @@ function App() {
                     <div className="content-shell">
                         <About />
                         <News />
-                        <Publications />
                         <Experience />
+                        <Publications />
+                        <Service />
+                        <Gallery />
                         <AcademicBackground />
                         <Projects />
                     </div>

@@ -1,6 +1,6 @@
 .news-list {
     margin: 0;
-    max-height: 6em; /* Limit the visible list height */
+    max-height: 10em; /* Limit the visible list height */
     overflow-y: auto; /* Scroll longer lists */
     /*border: none;*/
     padding: 6px 12px ;
@@ -25,7 +25,7 @@
     display: grid;
     grid-template-columns: 80px 1fr; /* Date on the left, content on the right */
 
-    padding: 2px 0;
+    padding: 4px 0;
     align-items: center;
     font-size: 0.8rem;
     border-bottom: 1px dashed #acacac;
@@ -51,4 +51,9 @@
     text-decoration: none;
     cursor: pointer;
     transition: color 0.2s;
+}
+
+/* Spacing between News and Publications */
+#news {
+    margin-bottom: 1.5rem;
 }

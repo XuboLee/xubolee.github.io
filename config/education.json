@@ -2,14 +2,14 @@
   "enabled": false,
   "items": [
     {
-      "institution": "Example University · Layout Preview",
-      "degree": "Example Graduate Degree",
-      "period": "20XX – 20XX"
+      "institution": "Huazhong University of Science and Technology",
+      "degree": "Ph. D.",
+      "period": "2023.9 - "
     },
     {
-      "institution": "Another Example University · Layout Preview",
-      "degree": "Example Undergraduate Degree",
-      "period": "20XX – 20XX"
+      "institution": "Huazhong University of Science and Technology",
+      "degree": "Bachelar",
+      "period": "2019.9 - 2023.6"
     }
   ]
 }

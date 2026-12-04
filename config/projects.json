@@ -1,33 +1,36 @@
-[
-  {
-    "title": "AI-Native Mixed-Reality Socializing",
-    "image": "assets/projects/ex-poster.jpg",
-    "video": "assets/projects/ex.mp4",
-    "meta": "XR",
-    "text": "An AI-native mixed-reality social platform that blends spatial perception, generative interaction, and shared XR experiences. The project explores how intelligent agents can make remote socializing feel more embodied, expressive, and naturally connected.",
-    "note": "Showcase only. The full app will be available in the future.",
-    "action": "app"
-  },
-  {
-    "title": "Visual-Grounded Multimodal Search",
-    "image": "assets/projects/mmsearch.png",
-    "meta": "AI SEARCH",
-    "text": "An intent-aware multimodal search system powered by a Router–Planner–Generator architecture. It combines object grounding, region-level retrieval, and external knowledge to connect visual scenes with user intent and generate contextual, evidence-grounded responses.",
-    "action": "github"
-  },
-  {
-    "title": "ADAS for Micro-Mobility",
-    "image": "assets/projects/ADAS.png",
-    "meta": "Intelligent Transportation",
-    "text": "A vision-based advanced driver-assistance system designed for e-bicycles and other micro-mobility vehicles. It combines real-time road perception, hazard awareness, and lightweight on-device inference to improve safety in complex urban traffic.",
-    "action": "github"
-  },
-  {
-    "title": "DORIS: End-to-End Detection with Object Ranking for Retrieval Instance Selection",
-    "image": "assets/projects/doris.png",
-    "meta": "Object Recommendation",
-    "text": "We propose a novel model for visual search and shopping scenarios, such as Taobao image search and Xiaohongshu camera search, that jointly performs object detection and ranking to identify and recommend the subjects most relevant to user intent.",
-    "action": "demo",
-    "link": "https://huggingface.co/spaces/geminia/Doris"
-  }
-]
+{
+  "enabled": false,
+  "items": [
+    {
+      "title": "AI-Native Mixed-Reality Socializing",
+      "image": "assets/projects/ex-poster.jpg",
+      "video": "assets/projects/ex.mp4",
+      "meta": "XR",
+      "text": "An AI-native mixed-reality social platform that blends spatial perception, generative interaction, and shared XR experiences. The project explores how intelligent agents can make remote socializing feel more embodied, expressive, and naturally connected.",
+      "note": "Showcase only. The full app will be available in the future.",
+      "action": "app"
+    },
+    {
+      "title": "Visual-Grounded Multimodal Search",
+      "image": "assets/projects/mmsearch.png",
+      "meta": "AI SEARCH",
+      "text": "An intent-aware multimodal search system powered by a Router-Planner-Generator architecture. It combines object grounding, region-level retrieval, and external knowledge to connect visual scenes with user intent and generate contextual, evidence-grounded responses.",
+      "action": "github"
+    },
+    {
+      "title": "ADAS for Micro-Mobility",
+      "image": "assets/projects/ADAS.png",
+      "meta": "Intelligent Transportation",
+      "text": "A vision-based advanced driver-assistance system designed for e-bicycles and other micro-mobility vehicles. It combines real-time road perception, hazard awareness, and lightweight on-device inference to improve safety in complex urban traffic.",
+      "action": "github"
+    },
+    {
+      "title": "DORIS: End-to-End Detection with Object Ranking for Retrieval Instance Selection",
+      "image": "assets/projects/doris.png",
+      "meta": "Object Recommendation",
+      "text": "We propose a novel model for visual search and shopping scenarios, such as Taobao image search and Xiaohongshu camera search, that jointly performs object detection and ranking to identify and recommend the subjects most relevant to user intent.",
+      "action": "demo",
+      "link": "https://huggingface.co/spaces/geminia/Doris"
+    }
+  ]
+}

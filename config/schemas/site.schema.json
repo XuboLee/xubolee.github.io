@@ -64,7 +64,7 @@
       "type": "object", "additionalProperties": false, "required": ["paragraphs", "quote"],
       "properties": {
         "paragraphs": { "type": "array", "items": { "$ref": "#/$defs/segments" } },
-        "quote": { "type": "object", "additionalProperties": false, "required": ["text", "author"], "properties": { "text": { "$ref": "#/$defs/text" }, "author": { "$ref": "#/$defs/text" } } }
+        "quote": { "type": "object", "additionalProperties": false, "required": ["text", "author"], "properties": { "text": { "type": "string" }, "author": { "type": "string" } } }
       }
     },
     "news": { "type": "array", "items": {
@@ -76,6 +76,10 @@
       "required": ["id", "title", "image", "authors", "venue", "tags", "link", "citation"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2})?(-\\d{2})?$" },
+        "pdf": { "$ref": "#/$defs/asset" },
+        "code": { "type": "string", "pattern": "^https?://" },
+        "video": { "type": "string", "pattern": "^https?://" },
         "title": { "$ref": "#/$defs/text" }, "image": { "$ref": "#/$defs/asset" }, "abstract": { "type": "string" },
         "authors": { "$ref": "#/$defs/segments" }, "venue": { "$ref": "#/$defs/text" },
         "venueType": { "enum": ["conference", "journal", "preprint", "workshop"] }, "ccf": { "$ref": "#/$defs/text" },
@@ -91,14 +95,112 @@
         "details": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["label", "text"], "properties": { "label": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" } } } }
       }
     } },
-    "projects": { "type": "array", "items": {
-      "type": "object", "additionalProperties": false, "required": ["title", "image", "meta", "text", "action"],
+    "projects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "items"],
       "properties": {
-        "title": { "$ref": "#/$defs/text" }, "image": { "$ref": "#/$defs/asset" }, "video": { "$ref": "#/$defs/asset" },
-        "meta": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" },
-        "action": { "enum": ["app", "github", "demo"] }, "link": { "$ref": "#/$defs/link" }
+        "enabled": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "image", "meta", "text", "action"],
+            "properties": {
+              "title": { "$ref": "#/$defs/text" },
+              "image": { "$ref": "#/$defs/asset" },
+              "video": { "$ref": "#/$defs/asset" },
+              "meta": { "$ref": "#/$defs/text" },
+              "text": { "$ref": "#/$defs/text" },
+              "note": { "$ref": "#/$defs/text" },
+              "action": { "enum": ["app", "github", "demo"] },
+              "link": { "$ref": "#/$defs/link" }
+            }
+          }
+        }
       }
-    } },
+    },
+
+
+    "gallery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "albums"],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "albums": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "location",
+              "date",
+              "cover",
+              "photos"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "location": {
+                "$ref": "#/$defs/text"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              },
+              "cover": {
+                "$ref": "#/$defs/asset"
+              },
+              "description": {
+                "type": "string"
+              },
+              "photos": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["image"],
+                  "properties": {
+                    "image": {
+                      "$ref": "#/$defs/asset"
+                    },
+                    "caption": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "service": {
+      "type": "object", "additionalProperties": false, "required": ["enabled", "groups"],
+      "properties": {"enabled": {"type": "boolean"}, "groups": {"type": "array", "items": {
+        "type": "object", "additionalProperties": false, "required": ["title", "items"], "properties": { "title": {"$ref": "#/$defs/text"}, "items": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["year", "venues"],
+        "properties": {"year": {"type": "integer", "minimum": 1900, "maximum": 2100}, "venues": {"type": "array", "items": {"$ref": "#/$defs/text"}}}
+          } } } } } } 
+    },
+
     "education": {
       "type": "object", "additionalProperties": false, "required": ["enabled", "items"],
       "properties": { "enabled": { "type": "boolean" }, "items": { "type": "array", "items": {

@@ -126,7 +126,7 @@ export default function Experience() {
 
   return (
     <section className="experience" id="experience">
-      <div className="card-title">Experience</div>
+      <div className="card-title">Education</div>
       <div className="timeline-container" ref={timelineRef}>
         {experiences.map((experience) => (
           <article className="timeline-item" key={experience.organization}>

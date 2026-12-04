@@ -2,21 +2,25 @@
   "paragraphs": [
     [
       { "text": "Hi, I'm " },
-      { "text": "Shubo Xu", "strong": true },
-      { "text": " (aka " },
-      { "text": "Anleeno Xu", "strong": true },
-      { "text": "), an AI algorithm engineer and researcher working on " },
-      { "text": "computer vision, multimodal large language models, generative AI, and AI agents", "strong": true },
-      { "text": ". I’m interested in how intelligent systems perceive, reason, and act—and in translating research ideas into practical applications." }
+      { "text": "Xubo Li", "strong": true },
+      { "text": "." },
+      { "text": " My research lies at the intersection of artificial intelligence and wireless communications, with a particular focus on "},
+      { "text": "network intelligence, agentic AI networking, wireless sensing, and ML for communications", "strong": true },
+      { "text": "." }
     ],
     [
-      { "text": "I’m currently a " },
-      { "text": "Senior Algorithm Engineer at ByteDance" },
-      { "text": ", having previously worked at Baidu and Hello. Beyond work, I enjoy photography, travel, music, reading, anime, science fiction, philosophy, and meditation." }
+      { "text": "I'm currently a " },
+      { "text": "fourth-year Ph. D. student at Huazhong University of Science and Technology (HUST), under the supervision of Prof. " },
+      {
+        "text": "Yong Xiao",
+        "strong": true,
+        "href": "https://sites.google.com/site/xyong2007/"
+      },
+      { "text": ". " }
     ]
   ],
   "quote": {
-    "text": "Let life be beautiful like summer flowers and death like autumn leaves.",
-    "author": "Rabindranath Tagore"
+    "text": "",
+    "author": ""
   }
 }

@@ -1,84 +1,207 @@
 [
   {
-    "id": "dpc-vqa",
-    "image": "assets/publications/2026-dpc-vqa.png",
-    "title": "DPC-VQA: Decoupling Quality Perception and Residual Calibration for Video Quality Assessment",
-    "abstract": "Recent multimodal large language models (MLLMs) have shown promising performance on video quality assessment (VQA) tasks. However, adapting them to new scenarios remains expensive due to large-scale retraining and costly mean opinion score (MOS) annotations. In this paper, we argue that a pretrained MLLM already provides a useful perceptual prior for VQA, and that the main challenge is to efficiently calibrate this prior to the target MOS space. Based on this insight, we propose DPC-VQA, a decoupling perception and calibration framework for video quality assessment. Specifically, DPC-VQA uses a frozen MLLM to provide a base quality estimate and perceptual prior, and employs a lightweight calibration branch to predict a residual correction for target-scenario adaptation. This design avoids costly end-to-end retraining while maintaining reliable performance with lower training and data costs. Extensive experiments on both user-generated content (UGC) and AI-generated content (AIGC) benchmarks show that DPC-VQA achieves competitive performance against representative baselines, while using less than 2% of the trainable parameters of conventional MLLM-based VQA methods and remaining effective with only 20% of MOS labels. The code will be released upon publication.",
+    "id": "2026-tmc-sanet",
+    "title": "SANet: A Semantic-Aware Agentic AI Networking Framework for Cross-Layer Optimization in 6G",
+    "image": "assets/publications/images/2026-tmc-sanet.jpg",
+    "date": "2026-05-12",
     "authors": [
-      {
-        "text": "X. Li, "
-      },
-      {
-        "text": "S. Xu",
-        "strong": true
-      },
-      {
-        "text": ", Z. Zhang, Z. Cai, Y. Chen, and G. Zhai"
-      }
+      {"text": " Yong Xiao, "},
+      {"text": "Xubo Li", "strong": true},
+      {"text": ", Haoran Zhou, Yingyu Li, Yayu Gao, Guangming Shi, Ping Zhang, Marwan Krunz"}
     ],
-    "venue": "ACM MM '26",
-    "ccf": "CCF A",
-    "venueType": "conference",
+    "venue": "IEEE TMC",
+    "venueType": "journal",
     "tags": [
-      "Video Quality Assessment",
-      "MLLM",
-      "Few-shot",
-      "AIGC"
+      "AI Agents",
+      "Wireless Networks"
     ],
-    "link": "https://arxiv.org/pdf/2604.12813",
-    "citation": "X. Li, S. Xu, Z. Zhang, Z. Cai, Y. Chen, and G. Zhai, “DPC-VQA: Decoupling Quality Perception and Residual Calibration for Video Quality Assessment,” arXiv preprint arXiv:2604.12813, 2026."
+    "pdf": "assets/publications/pdf/2026-tmc-sanet.pdf",
+    "link": "https://ieeexplore.ieee.org/document/11514117",
+    "code": "https://github.com/WirelessAIatHUST/SANet",
+    "citation": " Yong Xiao, Xubo Li, Haoran Zhou, Yingyu Li, Yayu Gao, Guangming Shi, Ping Zhang, and Marwan Krunz, \"SANet: A Semantic-Aware Agentic AI Networking Framework for Cross-Layer Optimization in 6G,\" IEEE Transactions on Mobile Computing, vol. 25, no. 9, pp. 14849-14866, Sept. 2026."
   },
+
   {
-    "id": "leaf",
-    "image": "assets/publications/2026-leaf.png",
-    "title": "Decoupling Perception and Calibration: Label-Efficient Image Quality Assessment Framework",
-    "abstract": "Recent multimodal large language models (MLLMs) have demonstrated strong capabilities in image quality assessment (IQA) tasks. However, adapting such large-scale models is computationally expensive and still relies on substantial Mean Opinion Score (MOS) annotations. We argue that for MLLM-based IQA, the core bottleneck lies not in the quality perception capacity of MLLMs, but in MOS scale calibration. Therefore, we propose LEAF, a Label-Efficient Image Quality Assessment Framework that distills perceptual quality priors from an MLLM teacher into a lightweight student regressor, enabling MOS calibration with minimal human supervision. Specifically, the teacher conducts dense supervision through point-wise judgments and pair-wise preferences, with an estimate of decision reliability. Guided by these signals, the student learns the teacher's quality perception patterns through joint distillation and is calibrated on a small MOS subset to align with human annotations. Experiments on both user-generated and AI-generated IQA benchmarks show that our method significantly reduces the need for human annotations while maintaining strong MOS-aligned correlations, making lightweight IQA practical under limited annotation budgets.",
-    "authors": [
-      {
-        "text": "X. Li, Z. Zhang, Z. Xu, "
-      },
-      {
-        "text": "S. Xu",
-        "strong": true
-      },
-      {
-        "text": ", X. Min, Y. Chen, and G. Zhai"
-      }
-    ],
-    "venue": "Preprint '26",
-    "venueType": "preprint",
-    "tags": [
-      "Image Quality Assessment",
-      "Knowledge Distillation",
-      "Label-Efficient Learning"
-    ],
-    "link": "https://arxiv.org/pdf/2601.20689",
-    "citation": "X. Li, Z. Zhang, Z. Xu, S. Xu, X. Min, Y. Chen, and G. Zhai, “Decoupling Perception and Calibration: Label-Efficient Image Quality Assessment Framework,” arXiv preprint arXiv:2601.20689, 2026."
-  },
-  {
-    "id": "vquala",
-    "image": "assets/publications/2025-vqc-cha.png",
-    "title": "VQualA 2025 Challenge on Visual Quality Comparison for Large Multimodal Models: Methods and Results",
-    "abstract": "This paper presents a summary of the VQualA 2025 Challenge on Visual Quality Comparison for Large Multimodal Models (LMMs), hosted as part of the ICCV 2025 Workshop on Visual Quality Assessment. The challenge aims to evaluate and enhance the ability of state-of-the-art LMMs to perform open-ended and detailed reasoning about visual quality differences across multiple images. To this end, the competition introduces a novel benchmark comprising thousands of coarse-to-fine grained visual quality comparison tasks, spanning single images, pairs, and multi-image groups. Each task requires models to provide accurate quality judgments. The competition emphasizes holistic evaluation protocols, including 2AFC-based binary preference and multi-choice questions (MCQs). Around 100 participants submitted entries, with five models demonstrating the emerging capabilities of instruction-tuned LMMs on quality assessment. This challenge marks a significant step toward open-domain visual quality reasoning and comparison and serves as a catalyst for future research on interpretable and human-aligned quality evaluation systems.",
-    "authors": [
-      {
-        "text": "H. Zhu et al."
-      }
-    ],
-    "authorTag": {
-      "label": "Challenge Top 2",
-      "type": "rank"
-    },
-    "venue": "ICCVW '25",
-    "ccf": "CCF A",
-    "venueType": "conference",
-    "tags": [
-      "Visual Quality Comparison",
-      "LMM Evaluation",
-      "Benchmark"
-    ],
-    "link": "https://openaccess.thecvf.com/content/ICCV2025W/VQualA/papers/Zhu_VQualA_2025_Challenge_on_Visual_Quality_Comparison_for_Large_Multimodal_ICCVW_2025_paper.pdf",
-    "pdfUrl": "https://arxiv.org/pdf/2509.09190",
-    "citation": "H. Zhu et al., “VQualA 2025 Challenge on Visual Quality Comparison for Large Multimodal Models: Methods and Results,” in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV) Workshops, 2025, pp. 3383–3393."
-  }
+  "id": "2026-tccn-skillset-on-chain",
+  "title": "Skillsets on the Chain: A Blockchain-Based Zero-Trust Framework for Agentic AI Networking",
+  "image": "assets/publications/images/2026-tccn-skillset-on-chain.png",
+  "date": "2026-07-06",
+  "authors": [
+    {"text": "Yayu Gao, Yong Xiao, Hao Hu, "},
+    {"text": "Xubo Li","strong": true},
+    {"text": ", Zhiwei Liu, Yingyu Li, Yayu Gao, Guangming Shi, and Ping Zhang"}
+  ],
+  "venue": "IEEE TCCN",
+  "venueType": "journal",
+  "tags": [
+    "AI Agents"
+  ],
+  "pdf": "assets/publications/pdf/2026-tccn-skillset-on-chain.pdf",
+  "link": "https://ieeexplore.ieee.org/document/11612900/",
+  "citation": "Yayu Gao, Yong Xiao, Hao Hu, Xubo Li, Zhiwei Liu, Yingyu Li, Yayu Gao, Guangming Shi, and Ping Zhang, \"Skillsets on the Chain: A Blockchain-Based Zero-Trust Framework for Agentic AI Networking,\" IEEE Transactions on Cognitive Communications and Networking, vol. 12, pp. 10589-10606, Jul. 2026."
+},
+
+{
+  "id": "2024-vtc-fedmeta",
+  "title": "Towards Energy Efficient Federated Meta-learning in Edge Network",
+  "image": "assets/publications/images/2024-vtc-fedmeta.png",
+  "date": "2024-05-24",
+  "authors": [
+    {"text": "Xubo Li","strong": true},
+    {"text": ", Yuanjie Jia, Yingyu Li, Yong Xiao"}
+  ],
+  "venue": "IEEE VTC-Spring",
+  "venueType": "conference",
+  "tags": [
+    "Machine Learning"
+  ],
+  "pdf": "assets/publications/pdf/2024-vtc-fedmeta.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/10683432",
+  "citation": "Xubo Li, Yuanjie Jia, Yong Xiao, and Ying yu Li, \"Towards Energy Efficient Federated Meta-learning in Edge Network,\" in Proceedings of IEEE Vehicular Technology Conference (VTC2024-Spring), Singapore, May 2024, pp. 1-5."
+},
+
+{
+  "id": "2025-globecom-lorat",
+  "title": "LoRAT: Low Rank Adaptation and Transfer for Multi-environment Channel Estimations",
+  "image": "assets/publications/images/2025-globecom-lorat.png",
+  "date": "2025-12-08",
+  "authors": [
+    {"text": "Qi Wang, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Yong Xiao"}
+  ],
+  "venue": "IEEE GLOBECOM",
+  "venueType": "conference",
+  "tags": [
+    "Machine Learning",
+    "Wireless Networks"
+  ],
+  "pdf": "assets/publications/pdf/2025-globecom-lorat.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/10683432",
+  "citation": "Qi Wang, Xubo Li and Ying Xiao, \"LoRAT: Low Rank Adaptation and Transfer for Multi-environment Channel Estimations,\" in Proceedings of IEEE Global Communications Conference, Taipei, Taiwan, China, pp. 5139-5144, Dec 2025."
+},
+
+{
+  "id": "2025-globecom-man",
+  "title": "On the Generalization and Personalization Tradeoff for Agentic AI Networks",
+  "image": "assets/publications/images/2025-globecom-man.png",
+  "date": "2025-12-08",
+  "authors": [
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Yong Xiao, Yingyu Li"}
+  ],
+  "venue": "IEEE GLOBECOM",
+  "venueType": "conference",
+  "tags": [
+    "AI Agents",
+    "Machine Learning"
+  ],
+  "pdf": "assets/publications/pdf/2025-globecom-man.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11432803/",
+  "citation": "Xubo Li, Ying Xiao, and Yingyu Li, \"On the Generalization and Personalization Tradeoff for Agentic AI Networks,\" in Proceedings of IEEE Global Communications Conference, Taipei, Taiwan, China, pp. 5363-5368, Dec 2025."
+},
+
+{
+  "id": "2025-globecom-sannet",
+  "title": "SANNet: A Semantic-Aware Agentic AI Networking Framework for Multi-Agent Cross-Layer Coordination",
+  "image": "assets/publications/images/2025-globecom-sannet.png",
+  "date": "2025-12-08",
+  "authors": [
+    {"text": "Yong Xiao, Haoran Zhou, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Yayu Gao, Guangming Shi, Ping Zhang"}
+  ],
+  "venue": "IEEE GLOBECOM",
+  "venueType": "conference",
+  "tags": [
+    "AI Agents",
+    "Wireless Networks"
+  ],
+  "pdf": "assets/publications/pdf/2025-globecom-sannet.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11432606/",
+  "citation": "Yong Xiao, Haoran Zhou, Xubo Li, Yayu Gao, Guangming Shi, and Ping Zhang, \"SANNet: A Semantic-Aware Agentic AI Networking Framework for Multi-Agent Cross-Layer Coordination,\" in Proceedings of IEEE Global Communications Conference, Taipei, Taiwan, China, pp. 2553-2558, Dec 2025."
+},
+
+{
+  "id": "2025-globecom-trustnet",
+  "title": "Skillsets on the Chain: A Blockchain-based Trustworthy Agentic AI Networking Framework",
+  "image": "assets/publications/images/2025-globecom-trustnet.png",
+  "date": "2025-12-08",
+  "authors": [
+    {"text": "Yayu Gao, Yong Xiao, Bo Liu, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Aoyu Hu, Wenhao Li, Yingyu Li, Guangming Shi, Ping Zhang"}
+  ],
+  "venue": "IEEE GLOBECOM",
+  "venueType": "conference",
+  "tags": [
+    "AI Agents"
+  ],
+  "pdf": "assets/publications/pdf/2025-globecom-trustnet.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11432162/",
+  "citation": "Yayu Gao, Yong Xiao, Bo Liu, Xubo Li, Aoyu Hu, Wenhao Li, Yingyu Li, Guangming Shi, and Ping Zhang, \"Skillsets on the Chain: A Blockchain-based Trustworthy Agentic AI Networking Framework,\" in Proceedings of IEEE Global Communications Conference, Taipei, Taiwan, China, pp. 308-313, Dec 2025."
+},
+
+{
+  "id": "2026-icc-ce-colsm",
+  "title": "CE-CoLSM: Cloud-Edge Large and Small Models Collaborative Framework for Traffic Prediction",
+  "image": "assets/publications/images/2026-icc-ce-colsm.png",
+  "date": "2025-05-24",
+  "authors": [
+    {"text": "Haoran Zhou, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Jiahao Li, Yong Xiao, Yingyu Li"}
+  ],
+  "venue": "IEEE ICC",
+  "venueType": "conference",
+  "tags": [
+    "Machine Learning",
+    "Wireless Networks"
+  ],
+  "pdf": "assets/publications/pdf/2026-icc-ce-colsm.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11587333",
+  "citation": "Haoran Zhou, Xubo Li, Jiahao Li, Yong Xiao, and Yingyu Li, \"CE-CoLSM: Cloud-Edge Large and Small Models Collaborative Framework for Traffic Prediction,\" in Proceedings of IEEE International Conference on Communications, Glasgow, United Kingdom, pp. 1-6, 2026."
+},
+
+{
+  "id": "2026-icc-smart",
+  "title": "SMART: A Sparse MoE-Transformer Framework for Environment-aware Channel Prediction",
+  "image": "assets/publications/images/2026-icc-smart.png",
+  "date": "2025-05-24",
+  "authors": [
+    {"text": "Shihao Xie, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Qi Wang, Yong Xiao, Yingyu Li, Guangming Shi"}
+  ],
+  "venue": "IEEE ICC",
+  "venueType": "conference",
+  "tags": [
+    "Machine Learning",
+    "Wireless Networks"
+  ],
+  "pdf": "assets/publications/pdf/2026-icc-smart.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11586806/",
+  "citation": "Shihao Xie, Xubo Li, Qi Wang, Yong Xiao, Yingyu Li, and Guangming Shi, \"SMART: A Sparse MoE-Transformer Framework for Environment-aware Channel Prediction,\" in Proceedings of IEEE International Conference on Communications, Glasgow, United Kingdom, pp. 1-6, 2026."
+},
+
+{
+  "id": "2026-icc-moe-sac",
+  "title": "Deep Reinforcement Learning-based Multi-parameter Adaptation for Meteor Burst Communication",
+  "image": "assets/publications/images/2026-icc-moe-sac.png",
+  "date": "2025-05-24",
+  "authors": [
+    {"text": "Zishuo Wang, "},
+    {"text": "Xubo Li", "strong": true},
+    {"text": ", Yong Xiao, Zan Li"}
+  ],
+  "venue": "IEEE ICC",
+  "venueType": "conference",
+  "tags": [
+    "Machine Learning",
+    "Wireless Networks"
+  ],
+  "pdf": "assets/publications/pdf/2026-icc-moe-sac.pdf",
+  "link": "https://ieeexplore.ieee.org/abstract/document/11588123",
+  "citation": "Zishuo Wang, Xubo Li, Yong Xiao, and Zan Li, \"Deep Reinforcement Learning-based Multi-parameter Adaptation for Meteor Burst Communication,\" in Proceedings of IEEE International Conference on Communications, Glasgow, United Kingdom, pp. 1-6, 2026."
+}
 ]

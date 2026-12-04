@@ -1,10 +1,10 @@
 [
   {
-    "organization": "ByteDance Inc.",
-    "logo": "assets/ByteDance.png",
-    "period": "2026.08 — Present",
-    "location": "Shanghai, China",
-    "role": "Senior MLLM Algorithm Engineer",
+    "organization": "Huazhong University of Science and Technology",
+    "logo": "assets/HUST.png",
+    "period": "2023.9 — Present",
+    "location": "Wuhan, China",
+    "role": "Ph. D. in communication engineering",
     "details": [
       {
         "label": "Scope:",
@@ -17,11 +17,11 @@
     ]
   },
   {
-    "organization": "Baidu Inc.",
-    "logo": "assets/baidu.svg",
-    "period": "2025.01 — 2026.06",
-    "location": "Beijing, China",
-    "role": "Senior Multimodal Algorithm Engineer",
+    "organization": "Huazhong University of Science and Technology",
+    "logo": "assets/HUST.png",
+    "period": "2019.9 — 2023.6",
+    "location": "Wuhan, China",
+    "role": "Bachelor in biomedical engineering",
     "details": [
       {
         "label": "Scope:",
@@ -30,23 +30,6 @@
       {
         "label": "Key Work:",
         "text": "Worked on intent-aware, fine-grained vision-grounded RAG for AI search and feedback-driven reasoning with tool orchestration for educational agents. Also developed DORIS to jointly detect and rank objects for recommendation in visual search."
-      }
-    ]
-  },
-  {
-    "organization": "Hello Ltd.",
-    "logo": "assets/hello.png",
-    "period": "2023.06 — 2024.12",
-    "location": "Shanghai, China",
-    "role": "CV Algorithm Engineer",
-    "details": [
-      {
-        "label": "Scope:",
-        "text": "Contributed advanced computer vision solutions across cloud, mobile, and edge platforms for smart-city, transportation, and risk-control applications."
-      },
-      {
-        "label": "Key Work:",
-        "text": "Developed edge-cloud collaborative multi-state visual perception for micro-mobility intelligent transportation platforms."
       }
     ]
   }

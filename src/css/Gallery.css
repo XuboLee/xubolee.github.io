@@ -1,0 +1,713 @@
+
+/* ========================================
+   Travel Gallery
+   ======================================== */
+
+/* 1. Overall section */
+
+.gallery-section {
+    margin-top: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.gallery-section .card-title {
+    margin-bottom: 0.6rem;
+}
+
+.gallery-subtitle {
+    margin: 0 0 1rem;
+    color: #85889a;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   2. Year filters
+   ======================================== */
+
+.gallery-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.gallery-filter-button {
+    padding: 0.35rem 1rem;
+
+    border: 1px solid #dedee5;
+    border-radius: 999px;
+
+    background: transparent;
+    color: #666;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.gallery-filter-button:hover {
+    border-color: var(--theme-color, #575c9c);
+    color: var(--theme-text-color, #575c9c);
+}
+
+.gallery-filter-button.is-active {
+    background: #24272c;
+    border-color: #24272c;
+    color: #fff;
+}
+
+
+/* ========================================
+   3. Album grid
+   ======================================== */
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1.25rem;
+}
+
+
+/* ========================================
+   4. Album card
+   ======================================== */
+
+.gallery-album {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #e4e5ed;
+    border-radius: 10px;
+
+    background: #fff;
+    color: inherit;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.gallery-album:hover {
+    transform: translateY(-3px);
+
+    border-color: #cdd0e1;
+
+    box-shadow:
+        0 8px 24px rgba(45, 49, 80, 0.10);
+}
+
+
+/* ========================================
+   5. Album cover
+   ======================================== */
+
+.gallery-cover {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+    background: #f0f1f5;
+}
+
+.gallery-cover img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.45s ease;
+}
+
+.gallery-album:hover .gallery-cover img {
+    transform: scale(1.05);
+}
+
+
+/* Photo count overlay */
+
+.gallery-photo-count {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 8px;
+    border-radius: 5px;
+
+    background: rgba(20, 22, 30, 0.65);
+    color: #fff;
+
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.gallery-photo-count svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ========================================
+   6. Album information
+   ======================================== */
+
+.gallery-album-body {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0.9rem;
+}
+
+.gallery-album-title {
+    margin: 0 0 0.5rem;
+
+    color: #292b35;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.gallery-album-meta {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+
+    color: #888b98;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.gallery-album-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gallery-album-meta svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   7. Album footer
+   ======================================== */
+
+.gallery-album-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    margin-top: auto;
+    padding-top: 0.7rem;
+}
+
+.gallery-album-count {
+    color: #9698a3;
+    font-size: 0.75rem;
+}
+
+.gallery-album-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--theme-text-color, #575c9c);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.gallery-album-action svg {
+    width: 14px;
+    height: 14px;
+
+    transition: transform 0.2s ease;
+}
+
+.gallery-album:hover
+.gallery-album-action svg {
+    transform: translateX(3px);
+}
+
+.gallery-empty {
+    padding: 1.5rem;
+    color: #888;
+    text-align: center;
+}
+
+
+/* ========================================
+   8. Photo preview dialog
+   ======================================== */
+
+.gallery-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(1100px, 94vw);
+    max-width: 94vw;
+
+    max-height: 94vh;
+    max-height: 94dvh;
+
+    box-sizing: border-box;
+
+    margin: auto;
+    padding: 0;
+
+    overflow-y: auto;
+
+    border: 0;
+    border-radius: 14px;
+
+    background: transparent;
+
+    color: #fff;
+}
+
+.gallery-dialog::backdrop {
+    background: rgba(10, 12, 18, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.gallery-preview {
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    width: 100%;
+
+    gap: 0.75rem;
+    padding: 1.2rem;
+
+    background: #17191f;
+    border-radius: 14px;
+}
+
+
+/* ========================================
+   9. Preview header
+   ======================================== */
+
+.gallery-preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 1rem;
+}
+
+.gallery-preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.gallery-preview-info h2 {
+    margin: 0 0 0.35rem;
+
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 650;
+}
+
+.gallery-preview-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: #b8bbc6;
+    font-size: 0.8rem;
+}
+
+.gallery-preview-location svg {
+    width: 14px;
+    height: 14px;
+}
+
+.gallery-preview-description {
+    margin: 0.5rem 0 0;
+
+    color: #b8bbc6;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+
+/* Close button */
+
+.gallery-close-button {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+
+    cursor: pointer;
+}
+
+.gallery-close-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.gallery-close-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   10. Main photo stage
+   ======================================== */
+
+.gallery-photo-stage {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    height: min(58vh, 650px);
+    height: min(58dvh, 650px);
+
+    min-height: 180px;
+
+    overflow: hidden;
+    border-radius: 8px;
+
+    background: #0d0f14;
+
+    touch-action: pan-y;
+}
+
+.gallery-main-photo {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+
+    animation: gallery-photo-fade 0.2s ease;
+}
+
+@keyframes gallery-photo-fade {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   11. Previous / next arrows
+   ======================================== */
+
+.gallery-photo-arrow {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    background: rgba(15, 17, 24, 0.55);
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.gallery-photo-arrow:hover {
+    background: rgba(15, 17, 24, 0.9);
+}
+
+.gallery-photo-arrow svg {
+    width: 24px;
+    height: 24px;
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+
+/* ========================================
+   12. Caption and index
+   ======================================== */
+
+.gallery-photo-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding: 0.2rem 0;
+}
+
+.gallery-photo-caption {
+    color: #e3e4e9;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.gallery-photo-index {
+    flex-shrink: 0;
+
+    color: #b7bac7;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   13. Photo thumbnails
+   ======================================== */
+
+.gallery-thumbnails {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    overflow-x: auto;
+
+    padding: 3px 2px 7px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #555965 transparent;
+}
+
+.gallery-thumbnail {
+    flex-shrink: 0;
+
+    width: 78px;
+    height: 56px;
+
+    overflow: hidden;
+
+    padding: 2px;
+
+    border: 2px solid transparent;
+    border-radius: 6px;
+
+    background: transparent;
+    opacity: 0.55;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.gallery-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.gallery-thumbnail:hover {
+    opacity: 0.9;
+}
+
+.gallery-thumbnail.is-active {
+    opacity: 1;
+    border-color: #a0a5d9;
+}
+
+
+/* ========================================
+   14. Keyboard accessibility
+   ======================================== */
+
+.gallery-section button:focus-visible,
+.gallery-dialog button:focus-visible {
+    outline: 2px solid #969cda;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   15. Tablet layout
+   ======================================== */
+
+@media (max-width: 1000px) {
+
+    .gallery-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   16. Mobile layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .gallery-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 1rem;
+    }
+
+    .gallery-section {
+        margin-top: 1.5rem;
+    }
+
+    .gallery-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .gallery-cover {
+        aspect-ratio: 16 / 10;
+    }
+
+    .gallery-dialog {
+        width: 96vw;
+        max-width: 96vw;
+    }
+
+    .gallery-preview {
+        padding: 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .gallery-preview-info h2 {
+        font-size: 1.1rem;
+    }
+
+    .gallery-photo-stage {
+        height: 52vh;
+        height: 52dvh;
+    }
+
+    .gallery-photo-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .gallery-photo-arrow svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .gallery-prev {
+        left: 6px;
+    }
+
+    .gallery-next {
+        right: 6px;
+    }
+
+    .gallery-thumbnail {
+        width: 62px;
+        height: 46px;
+    }
+
+}
+
+
+/* ========================================
+   17. Reduced motion preference
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-album,
+    .gallery-cover img,
+    .gallery-album-action svg,
+    .gallery-main-photo,
+    .gallery-thumbnail {
+        transition: none;
+        animation: none;
+    }
+
+    .gallery-album:hover,
+    .gallery-album:hover .gallery-cover img,
+    .gallery-album:hover
+    .gallery-album-action svg {
+        transform: none;
+    }
+
+}

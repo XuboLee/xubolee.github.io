@@ -1,57 +1,38 @@
 {
-  "name": "Shubo Xu",
-  "title": "Senior Algorithm Engineer",
-  "profileImage": "assets/anleeno-home-profile.png",
+  "name": "Xubo Li",
+  "title": "Ph. D. Candidate",
+  "profileImage": "assets/xubo-home-profile-cartoon.png",
   "brandLogo": "assets/anleeno-still-deer-script.png",
   "descriptions": [
     {
-      "icon": "openai",
-      "text": "CV & MLLM Researcher"
+      "icon": "graduation-cap",
+      "text": "HUST, Wuhan"
     },
     {
       "icon": "sparkles",
-      "text": "AIGC & AI Agents Explorer"
+      "text": "AI Agents Explorer"
     },
     {
-      "icon": "camera",
-      "text": "Photography Enthusiast · Dreamer"
+      "icon": "waves",
+      "text": "Competitive Swimmer"
     }
   ],
-  "primaryLinks": [
-    {
-      "label": "Portfolio",
-      "url": "https://encore.anleeno.com"
-    },
-    {
-      "label": "Soundscape",
-      "url": "https://encore.anleeno.com/music"
-    }
-  ],
+  "primaryLinks": [ ],
   "socialLinks": [
     {
       "label": "Email",
       "icon": "email",
-      "url": "mailto:xushubo0805@gmail.com"
+      "url": "mailto:xuboli@hust.edu.cn"
     },
     {
       "label": "GitHub",
       "icon": "github",
-      "url": "https://github.com/Anleeno/anleeno-academic"
+      "url": "https://github.com/xubolee"
     },
     {
       "label": "Google Scholar",
       "icon": "scholar",
-      "url": "https://scholar.google.com/citations?hl=en&user=Ih094PwAAAAJ&view_op=list_works&sortby=pubdate"
-    },
-    {
-      "label": "LinkedIn",
-      "icon": "linkedin",
-      "url": "https://www.linkedin.com/in/anleeno0805"
-    },
-    {
-      "label": "Instagram",
-      "icon": "instagram",
-      "url": "https://www.instagram.com/anleeno_ss"
+      "url": "https://scholar.google.com/citations?user=AyNHy7wAAAAJ&hl=en"
     }
   ]
 }

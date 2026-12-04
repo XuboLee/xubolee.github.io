@@ -1,0 +1,149 @@
+
+{
+  "enabled": true,
+  "subtitle": "Beyond research, exploring the world through my lens.",
+  "albums": [
+    {
+      "id": "2024-06-singapore",
+      "title": "Singapore@VTC24-Spring",
+      "location": "Singapore",
+      "date": "2024-06",
+      "cover": "assets/gallery/2024-06-singapore/01-marina-bay.jpg",
+      "description": "Exploring Singapore beyond the conference.",
+      "photos": [
+        {
+          "image": "assets/gallery/2024-06-singapore/01-marina-bay.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-06-singapore/02-airport.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-06-singapore/03-sphinx.jpg",
+          "caption": ""
+        }
+      ]
+    },
+
+    {
+      "id": "2025-12-taipei",
+      "title": "Taipei@GLOBECOM25",
+      "location": "Taipei, Taiwan, China",
+      "date": "2025-12",
+      "cover": "assets/gallery/2025-12-taipei/01.jpg",
+      "description": "Exploring Taipei beyond the conference.",
+      "photos": [
+        {
+          "image": "assets/gallery/2025-12-taipei/01.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-12-taipei/02.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-12-taipei/03.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-12-taipei/04.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-12-taipei/05.jpg",
+          "caption": ""
+        }
+      ]
+    },
+
+    {
+      "id": "2025-02-orlando",
+      "title": "Disney World",
+      "location": "Orlando",
+      "date": "2025-02",
+      "cover": "assets/gallery/2025-02-orlando/01.jpg",
+      "description": "",
+      "photos": [
+        {
+          "image": "assets/gallery/2025-02-orlando/01.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-02-orlando/02.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-02-orlando/03.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2025-02-orlando/04.jpg",
+          "caption": ""
+        }
+      ]
+    },
+
+    {
+      "id": "2026-08-miami",
+      "title": "South Beach",
+      "location": "Miami",
+      "date": "2026-08",
+      "cover": "assets/gallery/2026-08-miami/01.jpg",
+      "description": "",
+      "photos": [
+        {
+          "image": "assets/gallery/2026-08-miami/01.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2026-08-miami/02.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2026-08-miami/03.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2026-08-miami/04.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2026-08-miami/05.jpg",
+          "caption": ""
+        }
+      ]
+    },
+
+    {
+      "id": "2024-07-tokyo",
+      "title": "Tokyo",
+      "location": "Tokyo",
+      "date": "2024-07",
+      "cover": "assets/gallery/2024-07-tokyo/01.jpg",
+      "description": "",
+      "photos": [
+        {
+          "image": "assets/gallery/2024-07-tokyo/01.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-07-tokyo/02.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-07-tokyo/03.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-07-tokyo/04.jpg",
+          "caption": ""
+        },
+        {
+          "image": "assets/gallery/2024-07-tokyo/05.jpg",
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

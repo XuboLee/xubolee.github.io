@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "groups": [
+    {
+      "title": "Program Committee Member",
+      "items": []
+    },
+    {
+      "title": "Associate Editor",
+      "items": []
+    },
+    {
+      "title": "Reviewer",
+      "items": [
+        {
+          "year": 2026,
+          "venues": ["IEEE TWC", "IEEE JSAC", "IEEE WCL", "IEEE GLOBECOM"]
+        },
+        {
+          "year": 2025,
+          "venues": ["IEEE WCL", "IEEE GLOBECOM", "IEEE WCSP"]
+        },
+        {
+          "year": 2024,
+          "venues": ["IEEE WCSP", "IEEE ICCC"]
+        }
+      ]
+    },
+    {
+      "title": "Organizer and Chair",
+      "items": [
+        {
+          "year": 2024,
+          "venues": ["IEEE VTC2024-Spring, Session Chair, Singapore"]
+        }
+      ]
+    }
+  ]
+}
