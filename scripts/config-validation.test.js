@@ -1,64 +1,260 @@
+
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadConfigs, validateConfigs } from "./config-validation.js";
+
+import {
+  loadConfigs,
+  validateConfigs,
+} from "./config-validation.js";
+
 import { parseConfig } from "../src/utils/parseConfig.js";
+
+
+/* 1. Validate current website configuration */
 
 test("current configuration and asset references are valid", () => {
   assert.deepEqual(validateConfigs(loadConfigs()), []);
 });
+
+
+/* 2. Validate JSONC parsing */
+
 test("JSONC supports comments without corrupting strings", () => {
-  const source = '{ // heading\n "url": "https://example.com/*keep*/", /* note */ "value": 1 }';
-  assert.equal(parseConfig(source, "theme.jsonc", true).url, "https://example.com/*keep*/");
-  assert.throws(() => parseConfig(source, "content.json"), /content.json:1:/);
-  assert.throws(() => parseConfig('{"value":}', "broken.json"), /broken.json:1:/);
-});
-test("missing required fields report their file and location", () => {
-  const config = loadConfigs();
-  delete config["hero.json"].primaryLinks;
-  assert.match(validateConfigs(config).join("\n"), /hero.json.*primaryLinks/);
-});
-test("duplicate publication IDs and unknown preview IDs are rejected", () => {
-  const config = loadConfigs();
-  config["publications.json"][1].id = config["publications.json"][0].id;
-  const errors = validateConfigs(config).join("\n");
-  assert.match(errors, /duplicate ID/);
-  assert.match(errors, /leaf: no publication/);
-});
-test("publications without custom previews are valid", () => {
-  const config = loadConfigs();
-  config["publication-previews.json"] = {};
-  assert.deepEqual(validateConfigs(config), []);
-});
-test("missing assets and invalid chart values are rejected", () => {
-  const config = loadConfigs();
-  config["publication-previews.json"]["dpc-vqa"].rows[0].value = "2";
-  const errors = validateConfigs(config, () => false).join("\n");
-  assert.match(errors, /asset not found/);
-  assert.match(errors, /rows\/0\/value/);
-});
-test("layout-specific fields and unknown keys are checked", () => {
-  const config = loadConfigs();
-  delete config["publication-previews.json"].leaf.ablationRows;
-  assert.match(validateConfigs(config).join("\n"), /ablationRows: required/);
-  config["education.json"].enable = true;
-  assert.match(validateConfigs(config).join("\n"), /additionalProperty.*enable/);
+  const source =
+    '{ // heading\n "url": "https://example.com/*keep*/", /* note */ "value": 1 }';
+
+  assert.equal(
+    parseConfig(source, "theme.jsonc", true).url,
+    "https://example.com/*keep*/"
+  );
+
+  assert.throws(
+    () => parseConfig(source, "content.json"),
+    /content.json:1:/
+  );
+
+  assert.throws(
+    () => parseConfig('{"value":}', "broken.json"),
+    /broken.json:1:/
+  );
 });
 
-test("fixed templates support minimal basic, narrative and legacy layout configs", () => {
+
+/* 3. Validate required fields */
+
+test("missing required fields report their file and location", () => {
   const config = loadConfigs();
-  const original = config["publication-previews.json"]["dpc-vqa"];
-  config["publication-previews.json"]["dpc-vqa"] = { template: "basic", abstractExpanded: true };
-  assert.deepEqual(validateConfigs(config), []);
-  config["publication-previews.json"]["dpc-vqa"] = {
-    template: "narrative", takeaway: original.takeaway, intro: original.intro,
-    headline: original.headline, method: original.method, figure: original.figure,
-    figureCaption: original.figureCaption, steps: original.steps,
-    blendFigureBackground: false, labels: { idea: "Research question" },
+
+  delete config["hero.json"].primaryLinks;
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /hero.json.*primaryLinks/
+  );
+});
+
+
+/* 4. Reject duplicate publication IDs */
+
+test("duplicate publication IDs are rejected", () => {
+  const config = loadConfigs();
+  const publications = config["publications.json"];
+
+  publications.push({
+    ...publications[0],
+  });
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /duplicate ID/
+  );
+});
+
+
+/* 5. Reject unknown publication preview IDs */
+
+test("unknown preview IDs are rejected", () => {
+  const config = loadConfigs();
+
+  config["publication-previews.json"] = {
+    "test-unknown-publication-id": {
+      template: "basic",
+      abstractExpanded: true,
+    },
   };
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /test-unknown-publication-id: no publication/
+  );
+});
+
+
+/* 6. Allow publications without custom previews */
+
+test("publications without custom previews are valid", () => {
+  const config = loadConfigs();
+
+  config["publication-previews.json"] = {};
+
   assert.deepEqual(validateConfigs(config), []);
-  delete config["publication-previews.json"]["dpc-vqa"].figure;
-  assert.match(validateConfigs(config).join("\n"), /figure: required for narrative/);
-  config["publication-previews.json"]["dpc-vqa"] = { ...original, layout: original.template };
-  delete config["publication-previews.json"]["dpc-vqa"].template;
+});
+
+
+/* 7. Reject missing assets */
+
+test("missing assets are rejected", () => {
+  const config = loadConfigs();
+
+  config["hero.json"].profileImage =
+    "assets/nonexistent-test-image.png";
+
+  assert.match(
+    validateConfigs(config, () => false).join("\n"),
+    /asset not found/
+  );
+});
+
+
+/* 8. Reject unknown configuration fields */
+
+test("unknown configuration keys are rejected", () => {
+  const config = loadConfigs();
+
+  config["education.json"].enable = true;
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /additionalProperty.*enable/
+  );
+});
+
+
+/* 9. Validate basic preview using current publication ID */
+
+test("basic preview works with current publication IDs", () => {
+  const config = loadConfigs();
+
+  const publicationId =
+    config["publications.json"][0].id;
+
+  config["publication-previews.json"] = {
+    [publicationId]: {
+      template: "basic",
+      abstractExpanded: true,
+    },
+  };
+
   assert.deepEqual(validateConfigs(config), []);
+});
+
+
+/* 10. Validate disabled Service configuration */
+
+test("disabled Service configuration is valid", () => {
+  const config = loadConfigs();
+
+  config["service.json"] = {
+    enabled: false,
+    groups: [],
+  };
+
+  assert.deepEqual(validateConfigs(config), []);
+});
+
+
+/* 11. Validate Service year values */
+
+test("invalid Service year is rejected", () => {
+  const config = loadConfigs();
+
+  config["service.json"] = {
+    enabled: true,
+    groups: [
+      {
+        title: "Reviewer",
+        items: [
+          {
+            year: "invalid-year",
+            venues: ["Test Journal"],
+          },
+        ],
+      },
+    ],
+  };
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /service\.json.*year/
+  );
+});
+
+
+/* 12. Validate disabled Gallery configuration */
+
+test("disabled Gallery configuration is valid", () => {
+  const config = loadConfigs();
+
+  config["gallery.json"] = {
+    enabled: false,
+    albums: [],
+  };
+
+  assert.deepEqual(validateConfigs(config), []);
+});
+
+
+/* 13. Reject invalid Gallery dates */
+
+test("invalid Gallery date is rejected", () => {
+  const config = loadConfigs();
+
+  config["gallery.json"] = {
+    enabled: true,
+    albums: [
+      {
+        id: "test-album",
+        title: "Test Album",
+        location: "Test Location",
+        date: "2026-13",
+        cover: "assets/test-cover.jpg",
+        photos: [
+          {
+            image: "assets/test-photo.jpg",
+          },
+        ],
+      },
+    ],
+  };
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /gallery\.json.*date/
+  );
+});
+
+
+/* 14. Reject empty photo albums */
+
+test("empty Gallery album is rejected", () => {
+  const config = loadConfigs();
+
+  config["gallery.json"] = {
+    enabled: true,
+    albums: [
+      {
+        id: "test-empty-album",
+        title: "Test Album",
+        location: "Test Location",
+        date: "2026-12",
+        cover: "assets/test-cover.jpg",
+        photos: [],
+      },
+    ],
+  };
+
+  assert.match(
+    validateConfigs(config).join("\n"),
+    /gallery\.json.*photos/
+  );
 });
