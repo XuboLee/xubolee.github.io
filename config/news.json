@@ -1,4 +1,12 @@
 [
+    {
+    "date": "2026.12",
+    "segments": [
+      {"text": "Our conference paper "},
+      {"text": "MAGIX", "strong": true},
+      {"text": " is accepted by IEEE INFOCOM'27 (Acceptance rate: 16.7%)."}
+    ]
+  },
   {
     "date": "2026.9",
     "segments": [
