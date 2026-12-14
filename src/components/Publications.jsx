@@ -261,6 +261,16 @@ export default function Publications() {
       <div className="card-title">
         Publications
       </div>
+      <p className="publication-subtitle">
+        You can also find my publications on{" "}
+        <a
+          href="https://scholar.google.com/citations?user=AyNHy7wAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Scholar
+        </a>.
+      </p>
 
 
       {/* Research topic navigation */}

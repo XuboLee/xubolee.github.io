@@ -907,3 +907,25 @@
     }
 
 }
+
+/* Publications subtitle */
+
+.publication-subtitle {
+    margin: 0 0 1rem;
+    color: #85889a;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.publication-subtitle a {
+    color: var(--theme-text-color, #575c9c);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.publication-subtitle a:hover {
+    opacity: 0.7;
+}
