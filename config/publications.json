@@ -31,7 +31,7 @@
     {"text": "Xubo Li","strong": true},
     {"text": ", Zhiwei Liu, Yingyu Li, Yayu Gao, Guangming Shi, and Ping Zhang"}
   ],
-  "venue": "IEEE TCCN",
+  "venue": "IEEE IEEE Transactions on Cognitive Communications and Networking (TCCN)",
   "venueType": "journal",
   "tags": [
     "AI Agents"
@@ -146,7 +146,7 @@
   "id": "2026-icc-ce-colsm",
   "title": "CE-CoLSM: Cloud-Edge Large and Small Models Collaborative Framework for Traffic Prediction",
   "image": "assets/publications/images/2026-icc-ce-colsm.png",
-  "date": "2025-05-24",
+  "date": "2026-05-24",
   "authors": [
     {"text": "Haoran Zhou, "},
     {"text": "Xubo Li", "strong": true},
@@ -167,7 +167,7 @@
   "id": "2026-icc-smart",
   "title": "SMART: A Sparse MoE-Transformer Framework for Environment-aware Channel Prediction",
   "image": "assets/publications/images/2026-icc-smart.png",
-  "date": "2025-05-24",
+  "date": "2026-05-24",
   "authors": [
     {"text": "Shihao Xie, "},
     {"text": "Xubo Li", "strong": true},
@@ -188,7 +188,7 @@
   "id": "2026-icc-moe-sac",
   "title": "Deep Reinforcement Learning-based Multi-parameter Adaptation for Meteor Burst Communication",
   "image": "assets/publications/images/2026-icc-moe-sac.png",
-  "date": "2025-05-24",
+  "date": "2026-05-24",
   "authors": [
     {"text": "Zishuo Wang, "},
     {"text": "Xubo Li", "strong": true},
@@ -221,8 +221,7 @@
     "Machine Learning",
     "Wireless Networks"
   ],
-  "pdf": "",
-  "link": "",
+  "link": "https://infocom2027.ieee-infocom.org/",
   "citation": "Xubo Li, Shihao Xie, Yong Xiao, and Yingyu Li, \"MAGIX: A Multi-Agent Multi-Objective Optimization Framework for xApp Conflict Mitigation in Open RAN,\" in Proceedings of IEEE International Conference on Communications, Honolulu, HI, USA, May 2027."
 }
 ]
